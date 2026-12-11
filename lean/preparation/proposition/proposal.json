@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use Gy’s type B input\n$$x_i(q)=\\sum_{d=0}^{i} q^{2d}\\qquad(i\\ge 1).$$",
+      "id": "type-b-input",
+      "lean_fragment": "  let x : ℕ → Polynomial ℝ := fun i =>\n    Finset.sum (Finset.range (i + 1))\n      (fun d => (Polynomial.X : Polynomial ℝ) ^ (2 * d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $X_m=(x_1,\\ldots,x_m)$ and let $h_r(X_m)$ be the complete homogeneous symmetric polynomial evaluated on this prefix. For positive $r$ its defining sum is\n$$h_r(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_r\\le m} x_{i_1}\\cdots x_{i_r},$$\nand $h_0(X_m)=1$. Form the second-kind triple-product difference in $\\mathbb{R}[q]$.",
+      "id": "homogeneous-prefix",
+      "lean_fragment": "  let h : ℕ → ℕ → Polynomial ℝ := fun m r =>\n    MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n      (MvPolynomial.hsymm (Fin m) (Polynomial ℝ) r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,p,j$ be integers with $1\\le j\\le p\\le n$. Take the coefficients of consecutive powers of $q$, including any intervening zeros.",
+      "id": "ordered-parameters",
+      "lean_fragment": "  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{aligned}\nH^{n,p,j}(q)\n={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).\n\\end{aligned}$$",
+      "id": "signed-difference",
+      "lean_fragment": "    let f := h p (n - p) * h j (p - j) * h (j + 1) (n - j) -\n      h (p + 1) (n - p) * h (j + 1) (p - j) * h j (n - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each admissible triple let $a_k=[q^k]H^{n,p,j}(q)$. Let $D$ be the degree of the difference, with $D=0$ for the zero polynomial. Is the coefficient sequence $(a_0,\\ldots,a_D)$ log-concave for every triple $1\\le j\\le p\\le n$? Equivalently, does\n$$a_k^2\\ge a_{k-1}a_{k+1}$$\nhold at every integer $1\\le k<D$?",
+      "id": "adjacent-coefficients",
+      "lean_fragment": "    ∀ k : ℕ, 1 ≤ k → k < f.natDegree →\n      f.coeff (k - 1) * f.coeff (k + 1) ≤ f.coeff k ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0fed79454dc02409d0e8e3ab53c3ab5a3743ca6b",
+  "reading": {
+    "en": {
+      "contribution": "The formalization fixes the type B inputs to the partial sums of the even powers starting with the constant term. It evaluates the complete homogeneous polynomials on the specified prefixes, takes the signed difference of the two triple products, and tests each interior coefficient in increasing order of powers.",
+      "credit": "René Gy states the conjectural type B extension and reports numerical evidence in Section 5 of his 2026 paper On Certain Products of Three Stirling Numbers. The question here is the second-kind branch of that extension.",
+      "motivation": "Gy asks whether the ordinary coefficient log-concavity seen in triple-product differences of q-Stirling polynomials also holds for the type B second-kind difference. This tests each pair of neighbors around a coefficient, including positions at odd powers.",
+      "statement": "Use Gy’s type B input\n$$x_i(q)=\\sum_{d=0}^{i} q^{2d}\\qquad(i\\ge 1).$$\nWrite $X_m=(x_1,\\ldots,x_m)$ and let $h_r(X_m)$ be the complete homogeneous symmetric polynomial evaluated on this prefix. For positive $r$ its defining sum is\n$$h_r(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_r\\le m} x_{i_1}\\cdots x_{i_r},$$\nand $h_0(X_m)=1$. Form the second-kind triple-product difference in $\\mathbb{R}[q]$.\n$$\\begin{aligned}\nH^{n,p,j}(q)\n={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).\n\\end{aligned}$$\nFor each admissible triple let $a_k=[q^k]H^{n,p,j}(q)$. Let $D$ be the degree of the difference, with $D=0$ for the zero polynomial. Is the coefficient sequence $(a_0,\\ldots,a_D)$ log-concave for every triple $1\\le j\\le p\\le n$? Equivalently, does\n$$a_k^2\\ge a_{k-1}a_{k+1}$$\nhold at every integer $1\\le k<D$?",
+      "title": "Gy’s coefficient log-concavity conjecture for type B q-Stirling differences of the second kind"
+    },
+    "zh": {
+      "contribution": "形式化把 B 型输入固定为从常数项开始的偶次幂部分和，在指定的前缀上取完全齐次对称多项式，按原顺序相减两组三重积，并按幂次递增检查每个内部系数。",
+      "credit": "René Gy 在 2026 年论文《关于三个斯特林数的若干乘积》第五节提出 B 型推广并报告数值证据。本站题面对应这一推广的第二类分支。",
+      "motivation": "Gy 问 q-斯特林三重积差中观察到的普通系数对数凹性是否也适用于 B 型第二类差式。这个问题对每个内部位置检查相邻系数的乘积，奇数次幂所在的位置也要检查。",
+      "statement": "取 Gy 原文给出的 B 型输入\n$$x_i(q)=\\sum_{d=0}^{i} q^{2d}\\qquad(i\\ge 1).$$\n记 $X_m=(x_1,\\ldots,x_m)$，以 $h_r(X_m)$ 表示在该前缀上取值的完全齐次对称多项式。对正整数 $r$，其定义为\n$$h_r(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_r\\le m} x_{i_1}\\cdots x_{i_r},$$\n并约定 $h_0(X_m)=1$。在 $\\mathbb{R}[q]$ 中构造第二类三重积差\n$$\\begin{aligned}\nH^{n,p,j}(q)\n={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).\n\\end{aligned}$$\n对每组允许的参数，记 $a_k=[q^k]H^{n,p,j}(q)$，并令 $D$ 为差式的次数，零多项式取 $D=0$。对所有 $1\\le j\\le p\\le n$，系数列 $(a_0,\\ldots,a_D)$ 是否都对数凹？也就是说，对每个满足 $1\\le k<D$ 的整数，下式是否成立？\n$$a_k^2\\ge a_{k-1}a_{k+1}$$",
+      "title": "Gy 关于 B 型第二类 q-斯特林三重积差的系数对数凹性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034510-4CCE-GyTypeBSecondKindStirlingDifferenceCoefficientLogConcavity",
+  "review_scope": {
+    "boundary_cases": "When p equals n or j equals p, the two products agree. The zero polynomial has natural degree zero. Constant and linear polynomials have no interior indices. At and above the top degree, zero extension contributes only inequalities that already hold.",
+    "correspondence": {
+      "conclusion": "At each interior index, the square of its coefficient is at least the product of the neighboring coefficients, using consecutive powers and retaining zero coefficients.",
+      "correspondence": "Lean uses a finite sum for the input, evaluates the complete homogeneous polynomial on the shifted finite index type, and uses coefficient access and natural degree on the resulting real polynomial.",
+      "definitions": "The input uses even powers from exponent zero through twice the input index. The prefix starts at the first variable. The second-kind difference is formed from complete homogeneous polynomials of the indicated degrees and prefix lengths.",
+      "hypotheses": "The integer parameters are ordered from one through j, p, and n, hence are all natural numbers and all requested subtractions are exact. The input is fixed by the type B formula.",
+      "reviewer": "site-review-8ol9MzE-dLPMUgmug1VA9udkjGwgRInWuPnuJvHgZWo",
+      "scope": "This is René Gy’s unnumbered fixed-input second-kind branch of the type B coefficient question. The source discusses nonnegativity, the first-kind branch, and a general joint question at distinct locations or as separate assertions.",
+      "source_statement": "The cross-page sentence at the end of printed page 15 and the start of page 16 extends the adjacent-coefficient question to type B. Its antecedent explicitly includes the second-kind triple-product difference for each choice of the parameters."
+    },
+    "dependencies": "Printed page 1 supplies the adjacent inequality, pages 5 and 6 supply the complete homogeneous definition and its generating series, and pages 15 and 16 supply the input, the difference, and the conjectural extension. The Lean target uses Mathlib.",
+    "domains": "The ordered parameters and interior indices are natural numbers. The input and all intermediate values are in the polynomial ring over the real numbers.",
+    "nonvacuity": "The admissible choice n equal to three, p equal to two, and j equal to one yields a positive-degree difference with interior coefficient indices. Its odd coefficients are indexed even when they vanish.",
+    "preparer": "site-publication-0fed79454dc02409d0e8e3ab53c3ab5a3743ca6b",
+    "reviewer": "site-review-8ol9MzE-dLPMUgmug1VA9udkjGwgRInWuPnuJvHgZWo",
+    "source_sha256": "f11b56c7ae5da1db0f10854c9b0fce7674f0e43030d6dc4a1e6c86a7f8cd42fb",
+    "target_digest": "49e02846c4d43547ed3ec94d19946c7964ea2fad08251ef5278aee18557e7951"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 5, the sentence reporting type B evidence across printed pages 15 and 16. The type B input and the complete homogeneous difference are on page 15. Section 3 on page 5 defines the symmetric polynomials.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed the coefficient log-concavity assertion and reported numerical evidence for the type B analogue in his 2026 paper.",
+    "revision": "0fed79454dc02409d0e8e3ab53c3ab5a3743ca6b",
+    "sha256": "f11b56c7ae5da1db0f10854c9b0fce7674f0e43030d6dc4a1e6c86a7f8cd42fb"
+  },
+  "source_digest": "f11b56c7ae5da1db0f10854c9b0fce7674f0e43030d6dc4a1e6c86a7f8cd42fb",
+  "sources": {
+    "README.md": {
+      "sha256": "f11b56c7ae5da1db0f10854c9b0fce7674f0e43030d6dc4a1e6c86a7f8cd42fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let x : ℕ → Polynomial ℝ := fun i =>\n    Finset.sum (Finset.range (i + 1))\n      (fun d => (Polynomial.X : Polynomial ℝ) ^ (2 * d))\n  let h : ℕ → ℕ → Polynomial ℝ := fun m r =>\n    MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n      (MvPolynomial.hsymm (Fin m) (Polynomial ℝ) r)\n  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n    let f := h p (n - p) * h j (p - j) * h (j + 1) (n - j) -\n      h (p + 1) (n - p) * h (j + 1) (p - j) * h j (n - j)\n    ∀ k : ℕ, 1 ≤ k → k < f.natDegree →\n      f.coeff (k - 1) * f.coeff (k + 1) ≤ f.coeff k ^ 2\n",
+    "state": "preparing",
+    "target_digest": "49e02846c4d43547ed3ec94d19946c7964ea2fad08251ef5278aee18557e7951"
+  },
+  "target_id": "proposition"
+}
