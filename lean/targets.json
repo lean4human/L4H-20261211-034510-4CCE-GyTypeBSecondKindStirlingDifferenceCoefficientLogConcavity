@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-034510-4CCE-GyTypeBSecondKindStirlingDifferenceCoefficientLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Use Gy’s type B input\n$$x_i(q)=\\sum_{d=0}^{i} q^{2d}\\qquad(i\\ge 1).$$\nWrite $X_m=(x_1,\\ldots,x_m)$ and let $h_r(X_m)$ be the complete homogeneous symmetric polynomial evaluated on this prefix. For positive $r$ its defining sum is\n$$h_r(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_r\\le m} x_{i_1}\\cdots x_{i_r},$$\nand $h_0(X_m)=1$. Form the second-kind triple-product difference in $\\mathbb{R}[q]$.\n$$\\begin{aligned}\nH^{n,p,j}(q)\n={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).\n\\end{aligned}$$\nFor each admissible triple let $a_k=[q^k]H^{n,p,j}(q)$. Let $D$ be the degree of the difference, with $D=0$ for the zero polynomial. Is the coefficient sequence $(a_0,\\ldots,a_D)$ log-concave for every triple $1\\le j\\le p\\le n$? Equivalently, does\n$$a_k^2\\ge a_{k-1}a_{k+1}$$\nhold at every integer $1\\le k<D$?",
+          "title": "Gy’s coefficient log-concavity conjecture for type B q-Stirling differences of the second kind",
+          "value": "The conjecture asks whether adjacent coefficients of the second-kind triple-product difference satisfy log-concavity for the specific type B input printed by Gy."
+        },
+        "zh": {
+          "statement": "取 Gy 原文给出的 B 型输入\n$$x_i(q)=\\sum_{d=0}^{i} q^{2d}\\qquad(i\\ge 1).$$\n记 $X_m=(x_1,\\ldots,x_m)$，以 $h_r(X_m)$ 表示在该前缀上取值的完全齐次对称多项式。对正整数 $r$，其定义为\n$$h_r(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_r\\le m} x_{i_1}\\cdots x_{i_r},$$\n并约定 $h_0(X_m)=1$。在 $\\mathbb{R}[q]$ 中构造第二类三重积差\n$$\\begin{aligned}\nH^{n,p,j}(q)\n={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).\n\\end{aligned}$$\n对每组允许的参数，记 $a_k=[q^k]H^{n,p,j}(q)$，并令 $D$ 为差式的次数，零多项式取 $D=0$。对所有 $1\\le j\\le p\\le n$，系数列 $(a_0,\\ldots,a_D)$ 是否都对数凹？也就是说，对每个满足 $1\\le k<D$ 的整数，下式是否成立？\n$$a_k^2\\ge a_{k-1}a_{k+1}$$",
+          "title": "Gy 关于 B 型第二类 q-斯特林三重积差的系数对数凹性猜想",
+          "value": "该猜想考察在 Gy 论文给定的 B 型输入下，第二类三重积差的相邻系数是否满足对数凹性不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 5, the sentence reporting type B evidence across printed pages 15 and 16. The type B input and the complete homogeneous difference are on page 15. Section 3 on page 5 defines the symmetric polynomials.",
+        "path": "README.md",
+        "prior_credit": "René Gy proposed the coefficient log-concavity assertion and reported numerical evidence for the type B analogue in his 2026 paper.",
+        "revision": "0fed79454dc02409d0e8e3ab53c3ab5a3743ca6b",
+        "sha256": "f11b56c7ae5da1db0f10854c9b0fce7674f0e43030d6dc4a1e6c86a7f8cd42fb"
+      },
+      "state": "preparing",
+      "target_digest": "49e02846c4d43547ed3ec94d19946c7964ea2fad08251ef5278aee18557e7951"
+    }
+  }
 }
