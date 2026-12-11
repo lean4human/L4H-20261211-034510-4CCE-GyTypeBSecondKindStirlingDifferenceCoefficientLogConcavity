@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At input index one the sum contains the constant term and the square of the indeterminate. Prefix evaluation never reads index zero.",
+      "clause": "type-b-input",
+      "conclusion": "The target builds the stipulated even-power partial sum in the real polynomial ring, preserving both the constant term and the top even power.",
+      "definitions": "The finite Lean range includes zero through the input index, so each summand is the indeterminate to twice that index of summation.",
+      "dependencies": "This clause uses Gy’s input on printed page 15 and Lean’s finite sum, polynomial indeterminate, and natural power.",
+      "hypotheses": "The type B sentence on printed page 15 fixes this sequence. Its evaluation therefore imposes no additional assumption on an arbitrary polynomial input.",
+      "nonvacuity": "Admissible prefixes contain the first input polynomial, whose constant and quadratic terms are both present.",
+      "quantifiers": "The type B input is specified for each positive index. The target defines the same expression on naturals and uses it only at positive indices.",
+      "scope_and_credit": "Gy’s type B specialization precedes the conjectural extension. The cited discussion of individual q-Stirling numbers concerns a different family of output polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the sole product is empty and contributes one, in agreement with the convention on printed page 5.",
+      "clause": "homogeneous-prefix",
+      "conclusion": "Each Lean factor computes the required homogeneous symmetric polynomial in the type B inputs of the specified prefix and degree.",
+      "definitions": "Evaluation of the complete homogeneous symmetric polynomial sums the products indexed by weakly increasing tuples, including repeated indices.",
+      "dependencies": "This clause uses the definition on printed page 5 and the generating series in equation 3.3 on page 6, which resolves the printed last-subscript typo. Lean evaluates Mathlib’s complete homogeneous polynomial.",
+      "hypotheses": "All six prefix lengths in the difference are positive under the order assumptions. The degree may be zero.",
+      "nonvacuity": "At degree one the sum contains each prefix variable once. Higher degrees allow repeated labels, as the weak inequalities in the summation require.",
+      "quantifiers": "Each factor uses a natural prefix length and a natural degree. The finite variables enumerate all indices starting at one and ending at the prefix length.",
+      "scope_and_credit": "Gy uses this standard definition for the second kind. The elementary symmetric polynomial belongs to the first-kind branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints p equal to n or j equal to p remain in the quantified domain, and their corresponding difference is zero.",
+      "clause": "ordered-parameters",
+      "conclusion": "For every ordered triple Lean forms the second-kind difference and requires its adjacent-coefficient inequalities.",
+      "definitions": "The source order makes each of the three degree differences nonnegative, so Lean natural subtraction gives the intended integer difference.",
+      "dependencies": "Printed page 15 gives the triple order in Conjectures 5.1 and 5.2, and the coefficient question keeps each of these choices.",
+      "hypotheses": "The implications enforce one at most j, j at most p, and p at most n. Equality at either of the two comparisons is allowed.",
+      "nonvacuity": "The ordered domain contains the strict interior triple with n equal to three, p equal to two, and j equal to one.",
+      "quantifiers": "Lean universally quantifies n, p, and j as natural numbers, preserving all integer triples meeting the lower bound and both weak comparisons.",
+      "scope_and_credit": "The paper’s finite numerical check for the preceding type A sentence does not restrict the parameter domain of this type B question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either of the first two factor degrees is zero because two neighboring parameters coincide, the two products agree after using the degree-zero convention.",
+      "clause": "signed-difference",
+      "conclusion": "The signed result is the complete homogeneous second-kind difference from printed page 15 under the given type B substitution.",
+      "definitions": "The first product uses prefix lengths p, j, and j plus one. The subtracted product uses p plus one, j plus one, and j, in the same degree order.",
+      "dependencies": "The homogeneous formula in Conjecture 5.1 supplies the two products and their signs. In Lean both products and the subtraction occur in real polynomials.",
+      "hypotheses": "The triple order permits all three degrees and the fixed prefix evaluation supplies a real polynomial for every factor.",
+      "nonvacuity": "A strict ordered triple can yield a polynomial of positive degree, so the difference is not identically zero as a function of the parameters.",
+      "quantifiers": "The polynomial is formed separately for each admissible triple using the same respective degree in corresponding factors of the two products.",
+      "scope_and_credit": "Source attribution goes to Gy for the two-product formula and type B conjecture. The property being tested is the later coefficient question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and constant polynomials give an empty interior interval. Extending by zeros at and after the top degree only adds a square bound or a zero comparison.",
+      "clause": "adjacent-coefficients",
+      "conclusion": "Lean places the neighbor product on the lesser side of the comparison and the current coefficient squared on the greater side, as in Gy’s definition.",
+      "definitions": "Polynomial coefficient lookup uses the exponent itself as the index. An omitted monomial contributes zero at that index and remains between neighboring powers.",
+      "dependencies": "The adjacent inequality is on printed page 1, and the conjectural extension to type B differences spans printed pages 15 and 16.",
+      "hypotheses": "The lower guard makes the preceding index the actual predecessor, and the upper guard ensures the following index stays within the coefficient sequence.",
+      "nonvacuity": "An admissible polynomial of degree greater than one has genuine interior indices. Every interior odd exponent is checked alongside interior even exponents.",
+      "quantifiers": "The index is independently universal for each admissible triple, ranging from one up to but excluding the natural degree of the resulting polynomial.",
+      "scope_and_credit": "Gy contrasts ordinary coefficient log-concavity for these differences with parity log-concavity for individual type B q-Stirling polynomials.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7bd74da91c553e44d22d94356ace1b3e748f5052366a05ccd0cff9cc099f7a7c",
+  "repository": "lean4human/L4H-20261211-034510-4CCE-GyTypeBSecondKindStirlingDifferenceCoefficientLogConcavity",
+  "reviewer_operation": "site-review-8ol9MzE-dLPMUgmug1VA9udkjGwgRInWuPnuJvHgZWo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "René Gy’s unnumbered sentence across printed pages 15 and 16 explicitly carries the preceding adjacent-coefficient question over to type B. The preceding sentence names both kinds, so the second-kind branch is the complete homogeneous difference displayed on page 15 with the type B input on that same page. The five clauses account for the fixed even-power input, the complete homogeneous prefix evaluation, the full triple order, the six factors and sign, and the adjacent comparison with its index and endpoint conventions. Page 1 gives the adjacent inequality, and the generating series in equation 3.3 confirms the degree-indexed homogeneous formula despite the printed final-subscript typo on page 5.",
+  "source_digest": "f11b56c7ae5da1db0f10854c9b0fce7674f0e43030d6dc4a1e6c86a7f8cd42fb",
+  "target_id": "proposition"
+}

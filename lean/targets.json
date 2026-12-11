@@ -24,6 +24,30 @@
           "value": "该猜想考察在 Gy 论文给定的 B 型输入下，第二类三重积差的相邻系数是否满足对数凹性不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "When p equals n or j equals p, the two products agree. The zero polynomial has natural degree zero. Constant and linear polynomials have no interior indices. At and above the top degree, zero extension contributes only inequalities that already hold.",
+        "correspondence": {
+          "conclusion": "At each interior index, the square of its coefficient is at least the product of the neighboring coefficients, using consecutive powers and retaining zero coefficients.",
+          "correspondence": "Lean uses a finite sum for the input, evaluates the complete homogeneous polynomial on the shifted finite index type, and uses coefficient access and natural degree on the resulting real polynomial.",
+          "definitions": "The input uses even powers from exponent zero through twice the input index. The prefix starts at the first variable. The second-kind difference is formed from complete homogeneous polynomials of the indicated degrees and prefix lengths.",
+          "hypotheses": "The integer parameters are ordered from one through j, p, and n, hence are all natural numbers and all requested subtractions are exact. The input is fixed by the type B formula.",
+          "reviewer": "site-review-8ol9MzE-dLPMUgmug1VA9udkjGwgRInWuPnuJvHgZWo",
+          "scope": "This is René Gy’s unnumbered fixed-input second-kind branch of the type B coefficient question. The source discusses nonnegativity, the first-kind branch, and a general joint question at distinct locations or as separate assertions.",
+          "source_statement": "The cross-page sentence at the end of printed page 15 and the start of page 16 extends the adjacent-coefficient question to type B. Its antecedent explicitly includes the second-kind triple-product difference for each choice of the parameters."
+        },
+        "dependencies": "Printed page 1 supplies the adjacent inequality, pages 5 and 6 supply the complete homogeneous definition and its generating series, and pages 15 and 16 supply the input, the difference, and the conjectural extension. The Lean target uses Mathlib.",
+        "domains": "The ordered parameters and interior indices are natural numbers. The input and all intermediate values are in the polynomial ring over the real numbers.",
+        "evidence": {
+          "audit_sha256": "334ced2c3f25d872a65705f0eaada23e50352add1bde4a7237726474b9a8ea05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7bd74da91c553e44d22d94356ace1b3e748f5052366a05ccd0cff9cc099f7a7c"
+        },
+        "nonvacuity": "The admissible choice n equal to three, p equal to two, and j equal to one yields a positive-degree difference with interior coefficient indices. Its odd coefficients are indexed even when they vanish.",
+        "preparer": "site-publication-0fed79454dc02409d0e8e3ab53c3ab5a3743ca6b",
+        "reviewer": "site-review-8ol9MzE-dLPMUgmug1VA9udkjGwgRInWuPnuJvHgZWo",
+        "source_sha256": "f11b56c7ae5da1db0f10854c9b0fce7674f0e43030d6dc4a1e6c86a7f8cd42fb",
+        "target_digest": "49e02846c4d43547ed3ec94d19946c7964ea2fad08251ef5278aee18557e7951"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "0fed79454dc02409d0e8e3ab53c3ab5a3743ca6b",
         "sha256": "f11b56c7ae5da1db0f10854c9b0fce7674f0e43030d6dc4a1e6c86a7f8cd42fb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49e02846c4d43547ed3ec94d19946c7964ea2fad08251ef5278aee18557e7951"
     }
   }
